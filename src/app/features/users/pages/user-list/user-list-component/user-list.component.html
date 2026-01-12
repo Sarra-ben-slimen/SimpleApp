@@ -1,0 +1,32 @@
+<div *ngIf="loading">looading ...</div>
+
+<ul *ngIf="!loading">
+      <li
+      *ngFor="let user of users">
+            {{user.name}} - {{user.email}}
+</li>
+</ul>
+
+<table class="user-table">
+      <thead>
+<tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+</tr>
+      </thead>
+    
+   <tbody>
+      <tr *ngfor="let user of users; let i=index">
+       <td>{{i+1}}</td>
+       <td>{{user.name}}</td>
+       <td>{{user.email}}</td>
+       <td class="Actions">
+            <button (click)="EditeUser(user.id)">Edit</button>
+            <button class="danger" (click)="deleteUser(user.id)">Delete</button>
+       </td>
+      </tr>
+
+   </tbody>
+</table>
